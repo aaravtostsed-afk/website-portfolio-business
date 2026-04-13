@@ -1,0 +1,223 @@
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Figtree", sans-serif;
+    --font-body: "Satoshi", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.75rem;
+
+    /* Green-tinted light background */
+    --background: 0.97 0.01 130;
+    --foreground: 0.18 0.06 130;
+    --card: 0.99 0.005 130;
+    --card-foreground: 0.18 0.06 130;
+    --popover: 0.99 0.005 130;
+    --popover-foreground: 0.18 0.06 130;
+
+    /* Primary: vibrant green */
+    --primary: 0.52 0.2 145;
+    --primary-foreground: 0.99 0.005 0;
+
+    /* Secondary: deeper green */
+    --secondary: 0.44 0.17 145;
+    --secondary-foreground: 0.99 0.005 0;
+
+    --muted: 0.93 0.025 130;
+    --muted-foreground: 0.52 0.07 130;
+
+    /* Accent: golden yellow */
+    --accent: 0.78 0.2 78;
+    --accent-foreground: 0.18 0.06 60;
+
+    --destructive: 0.58 0.2 28;
+    --destructive-foreground: 0.98 0.02 0;
+
+    --border: 0.88 0.03 130;
+    --input: 0.88 0.03 130;
+    --ring: 0.52 0.2 145;
+
+    --chart-1: 0.78 0.2 78;
+    --chart-2: 0.52 0.2 145;
+    --chart-3: 0.44 0.17 145;
+    --chart-4: 0.68 0.15 110;
+    --chart-5: 0.6 0.18 125;
+
+    --sidebar: 0.99 0.005 130;
+    --sidebar-foreground: 0.18 0.06 130;
+    --sidebar-primary: 0.52 0.2 145;
+    --sidebar-primary-foreground: 0.99 0.005 0;
+    --sidebar-accent: 0.93 0.025 130;
+    --sidebar-accent-foreground: 0.18 0.06 130;
+    --sidebar-border: 0.88 0.03 130;
+    --sidebar-ring: 0.52 0.2 145;
+  }
+
+  .dark {
+    --background: 0.1 0.025 140;
+    --foreground: 0.95 0.02 130;
+    --card: 0.15 0.03 140;
+    --card-foreground: 0.95 0.02 130;
+    --popover: 0.2 0.04 140;
+    --popover-foreground: 0.95 0.02 130;
+
+    --primary: 0.68 0.18 145;
+    --primary-foreground: 0.1 0.025 140;
+
+    --secondary: 0.6 0.15 145;
+    --secondary-foreground: 0.95 0.02 130;
+
+    --muted: 0.22 0.04 140;
+    --muted-foreground: 0.62 0.05 130;
+
+    --accent: 0.8 0.18 78;
+    --accent-foreground: 0.14 0.05 70;
+
+    --destructive: 0.68 0.18 28;
+    --destructive-foreground: 0.1 0.025 140;
+
+    --border: 0.25 0.045 140;
+    --input: 0.25 0.045 140;
+    --ring: 0.68 0.18 145;
+
+    --chart-1: 0.8 0.18 78;
+    --chart-2: 0.68 0.18 145;
+    --chart-3: 0.6 0.15 145;
+    --chart-4: 0.72 0.16 110;
+    --chart-5: 0.65 0.17 125;
+
+    --sidebar: 0.15 0.03 140;
+    --sidebar-foreground: 0.95 0.02 130;
+    --sidebar-primary: 0.68 0.18 145;
+    --sidebar-primary-foreground: 0.1 0.025 140;
+    --sidebar-accent: 0.22 0.04 140;
+    --sidebar-accent-foreground: 0.95 0.02 130;
+    --sidebar-border: 0.25 0.045 140;
+    --sidebar-ring: 0.68 0.18 145;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Yellow/gold sponsored badge */
+  .badge-accent {
+    @apply inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold tracking-wide;
+    background: oklch(0.78 0.2 78);
+    color: oklch(0.18 0.06 60);
+  }
+
+  /* Green premium badge */
+  .badge-secondary {
+    @apply inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold tracking-wide;
+    background: oklch(0.52 0.2 145);
+    color: oklch(0.99 0.005 0);
+  }
+
+  .card-elevated {
+    @apply bg-card border border-border transition-smooth;
+    box-shadow: 0 2px 8px 0 oklch(0.52 0.2 145 / 0.08);
+  }
+  .card-elevated:hover {
+    box-shadow: 0 8px 24px 0 oklch(0.52 0.2 145 / 0.22), 0 2px 8px 0
+      oklch(0.78 0.2 78 / 0.1);
+    transform: translateY(-4px);
+  }
+
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .gradient-green-yellow {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)),
+      oklch(var(--accent))
+    );
+  }
+
+  .gradient-green-yellow-text {
+    background: linear-gradient(135deg, oklch(0.52 0.2 145), oklch(0.78 0.2 78));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-grid {
+    background-image: linear-gradient(
+        oklch(0.52 0.2 145 / 0.06) 1px,
+        transparent 1px
+      ), linear-gradient(90deg, oklch(0.52 0.2 145 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .header-gradient {
+    background: linear-gradient(135deg, oklch(0.2 0.08 145), oklch(0.3 0.1 145));
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.14 0.05 145),
+      oklch(0.22 0.08 145) 40%,
+      oklch(0.18 0.06 130) 80%,
+      oklch(0.2 0.07 140)
+    );
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px -5px oklch(0.52 0.2 145 / 0.6);
+  }
+
+  .glow-yellow {
+    box-shadow: 0 0 20px -5px oklch(0.78 0.2 78 / 0.6);
+  }
+
+  .text-gradient-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.95 0.04 100),
+      oklch(0.88 0.18 78) 50%,
+      oklch(0.7 0.2 145)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

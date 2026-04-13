@@ -1,0 +1,20 @@
+{
+  "overview": "A website portfolio business platform where you can showcase and monetize your websites. Features a public homepage with listing cards, an admin management panel for CRUD operations, and monetization options including sponsored slots and premium badges.",
+  "features": [
+    "Public homepage with website listing cards",
+    "Admin management panel with add/edit/delete",
+    "Sponsored slots and premium badges",
+    "Seed data with 5 real websites",
+    "Internet Identity authentication for admin access",
+    "Responsive grid layout"
+  ],
+  "category": "productivity",
+  "tags": [
+    "portfolio",
+    "business",
+    "monetization",
+    "listings",
+    "admin"
+  ],
+  "last_updated": "2026-04-13T06:11:04.663Z"
+}

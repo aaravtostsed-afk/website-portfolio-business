@@ -1,0 +1,26 @@
+type ListingInput = 
+ record {
+   description: text;
+   isPremium: bool;
+   isSponsored: bool;
+   title: text;
+   url: text;
+ };
+type ListingId = nat;
+type Listing = 
+ record {
+   createdAt: int;
+   description: text;
+   id: ListingId;
+   isPremium: bool;
+   isSponsored: bool;
+   title: text;
+   url: text;
+ };
+service : {
+  addListing: (input: ListingInput) -> (Listing);
+  deleteListing: (id: ListingId) -> (bool);
+  getListing: (id: ListingId) -> (opt Listing) query;
+  listListings: () -> (vec Listing) query;
+  updateListing: (id: ListingId, input: ListingInput) -> (bool);
+}
